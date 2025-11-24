@@ -35,10 +35,11 @@ export const AuthProvider = ({ children }) => {
                     }
                 });
 
-                if (!res.ok) {
+                if (!response.ok) {
                     localStorage.removeItem("token");
                     setUser(null);
-                    return;
+                    const error = await response.json();
+                    return error.message;
                 }
                 const userResult = await response.json();
                 setUser(userResult.user);
@@ -84,8 +85,9 @@ export const AuthProvider = ({ children }) => {
                 })
             });
 
-            if (!res.ok) {
-                return data.message;
+            if (!response.ok) {
+                    const error = await response.json();
+                    return error.message;
             }
             const result = await response.json();
             localStorage.setItem('token', result.token);
@@ -128,7 +130,8 @@ export const AuthProvider = ({ children }) => {
                 })
             });
             if (!response.ok) {
-                return response.message;
+                const error = await response.json();
+                return error.message;
             }
             navigate('/success');
         } catch (err) {
